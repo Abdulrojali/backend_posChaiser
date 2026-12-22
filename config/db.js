@@ -2,7 +2,6 @@ const { Sequelize } = require('sequelize');
 const pg = require('pg');
 require('dotenv').config();
 
-const pg = require('pg'); // Wajib di-require eksplisit untuk Vercel
 
 const sequelize = new Sequelize(
   process.env.NAME_DB,
