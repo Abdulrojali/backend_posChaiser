@@ -19,6 +19,9 @@ app.use("/chasier",routerChaiser)
 app.use("/product",routerProduk)
 app.use("/transaksi",routerTransaksi)
 
-  app.listen(process.env.PORT || 3000, () => {
-    console.log(`Server berjalan di http://localhost:${process.env.PORT}`);
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Server lokal berjalan di port ${PORT}`);
   });
+}
