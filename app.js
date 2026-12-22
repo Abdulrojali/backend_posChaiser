@@ -13,8 +13,10 @@ app.use(cors({
 
 const routerChaiser = require("./router/chaiser")
 const routerProduk = require("./router/produk")
-
 const routerTransaksi = require("./router/transaksi")
+app.get('/', (req, res) => {
+  res.json({ status: 'OK', message: 'Backend POS berjalan di Vercel!' });
+});
 app.use("/chasier",routerChaiser)
 app.use("/product",routerProduk)
 app.use("/transaksi",routerTransaksi)
